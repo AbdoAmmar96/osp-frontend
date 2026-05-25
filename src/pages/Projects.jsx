@@ -11,7 +11,7 @@ export default function Projects() {
       {/* Projects */}
       <section className="container-page py-14 md:py-20">
         <SectionTitle className="mb-6">{PROJECTS.projectsTitle}</SectionTitle>
-        <p className="text-end max-w-4xl text-osp-ink/75 leading-loose mb-12">
+        <p className="text-right max-w-4xl text-osp-ink/75 leading-loose mb-12">
           {PROJECTS.projectsIntro}
         </p>
 
@@ -21,7 +21,7 @@ export default function Projects() {
               <div className="overflow-hidden">
                 <img src={p.img} alt="" className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
-              <div className="p-5 text-end">
+              <div className="p-5 text-right">
                 <h3 className="font-kufi font-bold text-xl text-osp-green-800 mb-2">{p.title}</h3>
                 <p className="text-osp-ink/75 text-sm leading-relaxed">{p.body}</p>
               </div>
@@ -36,7 +36,7 @@ export default function Projects() {
 
         <div className="grid md:grid-cols-2 gap-10 items-start">
           {/* Left column: slogan + intro */}
-          <div className="text-end md:sticky md:top-28">
+          <div className="text-right md:sticky md:top-28">
             <h3 className="font-kufi font-bold text-3xl md:text-4xl text-osp-green-800 mb-6">
               {PROJECTS.initSlogan}
             </h3>
@@ -50,7 +50,7 @@ export default function Projects() {
             {PROJECTS.initiatives.map((it, i) => (
               <li key={i} className="relative">
                 <span className="absolute -start-[34px] top-2 w-4 h-4 rounded-full bg-white border-2 border-osp-lime-400" />
-                <div className="text-end">
+                <div className="text-right">
                   <span className="pill-tag mb-2 inline-block">{it.tag}</span>
                   <h4 className="font-kufi font-bold text-xl text-osp-green-800 my-2">{it.title}</h4>
                   <img src={it.img} alt="" className="rounded-2xl w-full h-56 object-cover my-3" />

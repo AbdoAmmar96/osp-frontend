@@ -5,7 +5,7 @@ import SectionTitle from '../components/ui/SectionTitle'
 
 const SmallNewsRow = ({ item }) => (
   <article className="flex gap-4 items-center border-b border-osp-ink/10 pb-4">
-    <div className="flex-1 text-end">
+    <div className="flex-1 text-right">
       <h4 className="font-kufi font-bold text-base text-osp-green-800 mb-1">{item.tag}</h4>
       <p className="text-osp-ink/70 text-xs leading-relaxed mb-2">{item.title}</p>
       <button className="text-[10px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
@@ -19,7 +19,7 @@ const SmallNewsRow = ({ item }) => (
 const EventCard = ({ item }) => (
   <article className="card group">
     <img src={item.img} alt="" className="w-full h-44 object-cover" />
-    <div className="p-4 text-end">
+    <div className="p-4 text-right">
       <span className="pill-tag mb-2 inline-block">{item.tag}</span>
       <p className="text-osp-ink/85 text-sm leading-relaxed mb-3">{item.title}</p>
       <button className="text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
@@ -32,7 +32,7 @@ const EventCard = ({ item }) => (
 const PressCard = ({ item }) => (
   <article className="card group">
     <img src={item.img} alt="" className="w-full h-44 object-cover" />
-    <div className="p-4 text-end">
+    <div className="p-4 text-right">
       <span className="pill-tag mb-2 inline-block">{item.tag}</span>
       <p className="text-osp-ink/85 text-sm leading-relaxed mb-3">{item.title}</p>
       <button className="text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
@@ -58,7 +58,7 @@ export default function News() {
           {/* Featured (LEFT in RTL = end) */}
           <article className="card overflow-hidden">
             <img src={NEWS.featured.img} alt={NEWS.featured.title} className="w-full h-72 md:h-80 object-cover" />
-            <div className="p-6 text-end">
+            <div className="p-6 text-right">
               <h3 className="font-kufi font-bold text-2xl text-osp-green-800 mb-3">{NEWS.featured.title}</h3>
               <p className="text-osp-ink/80 text-sm leading-loose mb-5">{NEWS.featured.body}</p>
               <button className="btn-lime !py-2 !px-6 !text-xs">{NEWS.featured.cta}</button>

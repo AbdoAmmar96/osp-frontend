@@ -27,8 +27,8 @@ export default function Media() {
         <div className="absolute inset-0 bg-white/85" />
         <div className="container-page relative">
           <div className="flex items-end justify-between mb-10">
-            <button className="btn-outline">{MEDIA.podcasts.moreCta}</button>
             <SectionTitle align="end">{MEDIA.podcasts.title}</SectionTitle>
+            <button className="btn-outline">{MEDIA.podcasts.moreCta}</button>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -55,7 +55,7 @@ export default function Media() {
       >
         <div className="container-page grid md:grid-cols-2 gap-10 items-center">
           {/* Title + CTA — RIGHT in RTL (first column) */}
-          <div className="text-end">
+          <div className="text-right">
             <h2 className="font-kufi font-bold text-4xl md:text-5xl lg:text-6xl mb-5">
               {MEDIA.futureBanner.title}
             </h2>
@@ -64,7 +64,7 @@ export default function Media() {
             </button>
           </div>
           {/* Body paragraph — LEFT in RTL (second column) */}
-          <div className="text-end">
+          <div className="text-right">
             <p className="text-white/85 leading-loose max-w-xl me-auto text-sm md:text-base">
               {MEDIA.futureBanner.body}
             </p>

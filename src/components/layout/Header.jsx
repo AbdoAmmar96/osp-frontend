@@ -11,8 +11,18 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       <div className="container-page flex items-center gap-3 py-3">
-        {/* Far LEFT (RTL): Logo */}
-        <div className="flex items-center shrink-0 order-last ps-2">
+        {/* Mobile burger — RIGHT in RTL (first DOM child) */}
+        <button
+          onClick={() => setOpen(!open)}
+          aria-label="Open menu"
+          aria-expanded={open}
+          className="lg:hidden p-2 text-osp-green-800 order-first"
+        >
+          {open ? <FiX className="text-2xl" /> : <FiMenu className="text-2xl" />}
+        </button>
+
+        {/* Far LEFT (RTL): Logo — push to end of inline (left in RTL) on mobile */}
+        <div className="flex items-center shrink-0 order-last ps-2 ms-auto lg:ms-0">
           <Logo size={56} />
         </div>
 
@@ -68,15 +78,6 @@ export default function Header() {
           ))}
         </ul>
 
-        {/* Mobile burger */}
-        <button
-          onClick={() => setOpen(!open)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          className="lg:hidden p-2 text-osp-green-800 mr-auto"
-        >
-          {open ? <FiX className="text-2xl" /> : <FiMenu className="text-2xl" />}
-        </button>
       </div>
 
       {/* Mobile menu */}

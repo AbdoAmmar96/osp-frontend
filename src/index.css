@@ -4,7 +4,9 @@
 
 /* ============ Base ============ */
 @layer base {
-  html { scroll-behavior: smooth; }
+  /* Smooth scrolling for in-page anchors only; route changes use instant
+     scroll-to-top via ScrollToTop in Layout.jsx. */
+  html { scroll-behavior: auto; }
 
   body {
     font-family: 'Noto Kufi Arabic', system-ui, -apple-system, sans-serif;
@@ -133,8 +135,8 @@
 
   /* Newsletter green box */
   .newsletter-box {
-    @apply bg-osp-green-800 text-white rounded-3xl
-           px-6 md:px-10 py-10 md:py-12
+    @apply bg-osp-green-800 text-white rounded-2xl md:rounded-3xl
+           px-4 md:px-10 py-6 md:py-12
            shadow-card;
   }
 
@@ -188,6 +190,24 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+
+/* Logos marquee — moves content from right to left (visual direction)
+   The track holds two copies of the logo list so the loop is seamless. */
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 20s linear infinite;
+}
+.marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.marquee-mask:hover .marquee-track { animation-play-state: paused; }
 
 /* RTL-safe scrollbar styling */
 ::-webkit-scrollbar { width: 10px; height: 10px; }

@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
-  FiGlobe, FiTrendingUp, FiUsers, FiArrowLeft,
+  FiGlobe, FiTrendingUp, FiUsers, FiPlus, FiMinus,
   FiZap, FiMapPin,
 } from 'react-icons/fi'
 import { FaHandshake, FaCoins, FaMosque } from 'react-icons/fa6'
@@ -39,16 +39,16 @@ export default function Impact() {
           backgroundPosition: 'center',
         }}
       >
-        <div className="container-page text-end">
+        <div className="container-page text-right">
           <p className="text-osp-lime-300 font-bold text-sm mb-3">{IMPACT.digitalBanner.eyebrow}</p>
           <h2 className="font-kufi font-bold text-3xl md:text-5xl lg:text-6xl mb-5 leading-tight">
             {IMPACT.digitalBanner.title}
           </h2>
-          <p className="text-white/85 max-w-2xl ms-auto leading-loose mb-12">{IMPACT.digitalBanner.body}</p>
+          <p className="text-white/85 max-w-2xl me-auto leading-loose mb-12">{IMPACT.digitalBanner.body}</p>
 
           <div className="grid md:grid-cols-3 gap-6">
             {IMPACT.digitalBanner.cols.map((c, i) => (
-              <div key={i} className="text-end">
+              <div key={i} className="text-right">
                 <h3 className="text-osp-lime-300 font-kufi font-bold text-lg mb-1">{c.title}</h3>
                 <p className="text-white/70 text-sm">{c.body}</p>
               </div>
@@ -84,7 +84,7 @@ export default function Impact() {
           <p className="text-white/85 mb-10">{IMPACT.stats.sub}</p>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-            {IMPACT.stats.items.map((s, i) => {
+            {[...IMPACT.stats.items].reverse().map((s, i) => {
               const Icon = STAT_ICON[s.icon] || FiGlobe
               return (
                 <div key={i} className="flex flex-col items-center">
@@ -98,42 +98,18 @@ export default function Impact() {
         </div>
       </section>
 
-      {/* Numbered categories */}
-      <section className="container-page py-14 md:py-20">
-        <div className="space-y-0 divide-y divide-osp-ink/15">
-          {IMPACT.categories.items.map((c, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-between gap-6 py-5 group hover:bg-osp-cream/50 transition-colors rounded-lg px-2"
-            >
-              {/* Arrow (LEFT in RTL = end) */}
-              <button className="w-10 h-10 rounded-full border border-osp-ink/20 hover:border-osp-lime-400 hover:text-osp-lime-500 text-osp-ink/60 flex items-center justify-center transition-colors">
-                <FiArrowLeft className="rtl:rotate-180" />
-              </button>
-
-              {/* Title */}
-              <h3 className="flex-1 font-kufi font-bold text-2xl md:text-3xl text-osp-green-800 text-center">
-                {c.title}
-              </h3>
-
-              {/* Number */}
-              <span className="font-kufi font-bold text-osp-lime-500 text-lg md:text-xl min-w-[2rem] text-end">
-                {c.num}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* FAQ Accordion */}
+      <CategoriesAccordion />
 
       {/* Strengths */}
-      <section className="container-page py-14 md:py-20 grid md:grid-cols-2 gap-10">
+      <section className="container-page py-14 md:py-20 grid md:grid-cols-2 gap-10 items-stretch">
         {/* Right (in RTL = first column): list of 5 strengths */}
-        <div className="space-y-5">
+        <div className="space-y-5 flex flex-col justify-center">
           {IMPACT.strengths.points.map((p, i) => {
             const Icon = STR_ICON[p.icon] || FiZap
             return (
               <div key={i} className="flex gap-4 items-start border-e-2 border-osp-lime-300 pe-5">
-                <div className="text-end flex-1">
+                <div className="text-right flex-1">
                   <h4 className="font-kufi font-bold text-lg text-osp-green-800 mb-1">{p.title}</h4>
                   <p className="text-osp-ink/70 text-sm leading-relaxed">{p.body}</p>
                 </div>
@@ -144,23 +120,75 @@ export default function Impact() {
         </div>
 
         {/* Left (in RTL = second column): green card with image and title */}
-        <div className="relative rounded-3xl overflow-hidden bg-osp-green-800 text-white p-8 min-h-[480px] flex flex-col">
-          <div className="text-center mb-4">
-            <span className="eyebrow">{IMPACT.strengths.eyebrow}</span>
+        <div className="relative rounded-3xl overflow-hidden bg-osp-green-800 text-white flex flex-col h-full">
+          {/* Header content */}
+          <div className="p-8 pb-6">
+            <div className="text-center mb-4">
+              <span className="eyebrow">{IMPACT.strengths.eyebrow}</span>
+            </div>
+            <h3 className="font-kufi font-bold text-3xl md:text-4xl text-center mb-3 leading-snug">
+              {IMPACT.strengths.title}
+            </h3>
+            <div className="text-center">
+              <span className="inline-block bg-osp-lime-300/30 text-white rounded-full px-4 py-1 text-xs">
+                {IMPACT.strengths.note}
+              </span>
+            </div>
           </div>
-          <h3 className="font-kufi font-bold text-3xl md:text-4xl text-center mb-3 leading-snug">
-            {IMPACT.strengths.title}
-          </h3>
-          <div className="text-center inline-flex justify-center">
-            <span className="bg-osp-lime-300/30 text-white rounded-full px-4 py-1 text-xs">
-              {IMPACT.strengths.note}
-            </span>
-          </div>
-          <div className="mt-auto -mx-8 -mb-8">
-            <img src={IMPACT.strengths.img} alt="" className="w-full h-56 object-cover opacity-90" />
+          {/* Image fills remaining height */}
+          <div className="flex-1 min-h-[260px] relative">
+            <img
+              src={IMPACT.strengths.img}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-90"
+            />
           </div>
         </div>
       </section>
     </>
+  )
+}
+
+/* ===================== FAQ Accordion ===================== */
+function CategoriesAccordion() {
+  const [openIdx, setOpenIdx] = useState(0)
+  return (
+    <section className="container-page py-14 md:py-20">
+      <div className="space-y-0 divide-y divide-osp-ink/15">
+        {IMPACT.categories.items.map((c, i) => {
+          const isOpen = openIdx === i
+          return (
+            <div key={i} className="py-2">
+              <button
+                onClick={() => setOpenIdx(isOpen ? -1 : i)}
+                className="w-full flex items-center justify-between gap-6 py-5 group hover:bg-osp-cream/50 transition-colors rounded-lg px-2 text-right"
+              >
+                {/* Title — RIGHT in RTL (first child) */}
+                <div className="flex items-center gap-4 flex-1">
+                  <span className="font-kufi font-bold text-osp-lime-500 text-lg md:text-xl min-w-[2.5rem]">
+                    {c.num}
+                  </span>
+                  <h3 className="font-kufi font-bold text-xl md:text-2xl text-osp-green-800">
+                    {c.title}
+                  </h3>
+                </div>
+
+                {/* Toggle icon — LEFT in RTL (last child) */}
+                <span className="w-10 h-10 rounded-full border border-osp-ink/20 group-hover:border-osp-lime-400 group-hover:text-osp-lime-500 text-osp-ink/60 flex items-center justify-center transition-colors shrink-0">
+                  {isOpen ? <FiMinus /> : <FiPlus />}
+                </span>
+              </button>
+
+              {/* Body */}
+              {isOpen && c.body && (
+                <div className="px-2 pb-5 pe-14 text-right text-osp-ink/75 text-sm md:text-base leading-loose">
+                  {c.body}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </section>
   )
 }

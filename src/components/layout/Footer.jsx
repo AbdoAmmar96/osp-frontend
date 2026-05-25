@@ -18,58 +18,65 @@ export default function Footer() {
       }}
     >
 
-      <div className="container-page relative grid md:grid-cols-3 gap-10 py-16">
-        {/* Secondary links — LEFT in RTL */}
-        <div className="md:order-3">
-          <ul className="space-y-4 text-center md:text-start">
-            {FOOTER_LINKS_LEFT.map((l) => (
-              <li key={l.to + l.label}>
-                <Link
-                  to={l.to}
-                  className="text-white/85 hover:text-osp-lime-300 transition-colors text-base"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="container-page relative py-10 md:py-16">
+        {/* Mobile: Row 1 = logo, Row 2 = 2-col links | Desktop: 3 cols */}
+        <div className="grid md:grid-cols-3 gap-8 md:gap-10">
 
-        {/* Main site links — MIDDLE */}
-        <div className="md:order-2">
-          <ul className="space-y-4 text-center">
-            {FOOTER_LINKS_RIGHT.map((l) => (
-              <li key={l.to + l.label}>
-                <Link
-                  to={l.to}
-                  className="text-white/85 hover:text-osp-lime-300 transition-colors text-base"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+          {/* Logo + tagline — top on mobile, RIGHT in RTL on desktop */}
+          <div className="md:order-1 text-center md:text-right">
+            <div className="inline-flex flex-col items-center md:items-end">
+              <img
+                src="/images/3NoSCubvPYMRLvQksIaHVxOhmo.png"
+                alt="OSP — قوتنا الناعمة"
+                className="h-20 md:h-24 w-auto mb-3 md:mb-4 brightness-0 invert"
+              />
+            </div>
 
-        {/* Logo + tagline — RIGHT in RTL */}
-        <div className="md:order-1 text-center md:text-right">
-          <div className="inline-flex flex-col items-center md:items-end">
-            <img
-              src="/images/3NoSCubvPYMRLvQksIaHVxOhmo.png"
-              alt="OSP — قوتنا الناعمة"
-              className="h-24 w-auto mb-4 brightness-0 invert"
-            />
+            <div className="mt-2 font-kufi font-bold text-xl md:text-2xl leading-relaxed">
+              <div>قواتنــــا الناعمـــــة</div>
+              <div>هويتنــــا مصدر قوتنا</div>
+            </div>
+            <p className="text-white/75 text-xs md:text-sm mt-2 md:mt-3">نحو حضور عالمي مستدام للمملكة</p>
+
+            <a href="#" className="inline-block mt-4 md:mt-6 text-xs md:text-sm underline underline-offset-4 hover:text-osp-lime-300 transition-colors">
+              اكتشف المزيد حول قواتنا الناعمة
+            </a>
           </div>
 
-          <div className="mt-2 font-kufi font-bold text-2xl leading-relaxed">
-            <div>قواتنــــا الناعمـــــة</div>
-            <div>هويتنــــا مصدر قوتنا</div>
-          </div>
-          <p className="text-white/75 text-sm mt-3">نحو حضور عالمي مستدام للمملكة</p>
+          {/* Links — on mobile: 2 columns side by side as one row */}
+          <div className="md:contents grid grid-cols-2 gap-6">
+            {/* Main site links */}
+            <div className="md:order-2">
+              <ul className="space-y-3 md:space-y-4 text-center">
+                {FOOTER_LINKS_RIGHT.map((l) => (
+                  <li key={l.to + l.label}>
+                    <Link
+                      to={l.to}
+                      className="text-white/85 hover:text-osp-lime-300 transition-colors text-sm md:text-base"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <a href="#" className="inline-block mt-6 text-sm underline underline-offset-4 hover:text-osp-lime-300 transition-colors">
-            اكتشف المزيد حول قواتنا الناعمة
-          </a>
+            {/* Secondary links */}
+            <div className="md:order-3">
+              <ul className="space-y-3 md:space-y-4 text-center md:text-start">
+                {FOOTER_LINKS_LEFT.map((l) => (
+                  <li key={l.to + l.label}>
+                    <Link
+                      to={l.to}
+                      className="text-white/85 hover:text-osp-lime-300 transition-colors text-sm md:text-base"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 

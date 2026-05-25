@@ -30,7 +30,7 @@ export default function LatestNews({ eyebrow, title, items }) {
     >
       <div className="flex items-start justify-between mb-10 gap-6">
         {/* Title side */}
-        <div className="text-end">
+        <div className="text-right">
           {eyebrow && <span className="eyebrow mb-3 inline-block">{eyebrow}</span>}
           <h2 className="section-title">{title}</h2>
         </div>

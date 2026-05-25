@@ -1,6 +1,10 @@
 import React from 'react'
 
 export default function PartnerLogos({ title, logos }) {
+  /* Duplicate logos so the marquee can loop seamlessly (translateX(-50%)
+     lands exactly on the start of the second copy). */
+  const track = [...logos, ...logos]
+
   return (
     <section className="container-page py-12 md:py-16">
       {title && (
@@ -8,18 +12,23 @@ export default function PartnerLogos({ title, logos }) {
           {title}
         </h3>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 items-center">
-        {logos.map((l, i) => (
-          <div key={i} className="flex items-center justify-center">
-            <img
-              src={l.src}
-              alt={l.alt}
-              className="max-h-16 md:max-h-20 w-auto opacity-90 hover:opacity-100 grayscale hover:grayscale-0
-                         transition-all"
-              loading="lazy"
-            />
-          </div>
-        ))}
+
+      <div className="marquee-mask">
+        <div className="marquee-track">
+          {track.map((l, i) => (
+            <div
+              key={i}
+              className="flex items-center justify-center shrink-0 w-44 md:w-56 px-6"
+            >
+              <img
+                src={l.src}
+                alt={l.alt}
+                className="max-h-16 md:max-h-20 w-auto object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

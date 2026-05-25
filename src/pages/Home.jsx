@@ -106,7 +106,7 @@ export default function Home() {
       {/* ============ 3) VISION LEADS ============ */}
       <section className="bg-gradient-to-b from-osp-cream to-white py-16 md:py-24">
         <div className="container-page grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div className="text-end">
+          <div className="text-right order-2 md:order-1">
             <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-green-800 mb-6 leading-snug">
               {HOME.visionLeads.title}
             </h2>
@@ -114,8 +114,12 @@ export default function Home() {
               {HOME.visionLeads.body}
             </p>
           </div>
-          <div>
-            <img src={HOME.visionLeads.leaders} alt="القيادة" className="img-rounded max-h-96 mx-auto" />
+          <div className="order-1 md:order-2 rounded-2xl overflow-hidden max-w-md mx-auto md:mx-0 md:ms-auto">
+            <img
+              src={HOME.visionLeads.leaders}
+              alt="القيادة"
+              className="w-full h-auto object-contain"
+            />
           </div>
         </div>
       </section>
@@ -129,8 +133,8 @@ export default function Home() {
         <div className="absolute inset-0 bg-white/85" aria-hidden />
         <div className="container-page relative">
           <div className="flex items-end justify-between mb-10">
-            <button className="btn-outline">{HOME.podcasts.moreCta}</button>
             <SectionTitle align="end">{HOME.podcasts.title}</SectionTitle>
+            <button className="btn-outline">{HOME.podcasts.moreCta}</button>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -210,16 +214,16 @@ export default function Home() {
           backgroundPosition: 'center',
         }}
       >
-        <div className="container-page text-end">
+        <div className="container-page text-right">
           <p className="text-osp-lime-300 font-bold text-sm mb-3">{HOME.digital.eyebrow}</p>
           <h2 className="font-kufi font-bold text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
             {HOME.digital.title}
           </h2>
-          <p className="text-white/85 max-w-2xl ms-auto leading-loose mb-12">{HOME.digital.body}</p>
+          <p className="text-white/85 max-w-2xl me-auto leading-loose mb-12">{HOME.digital.body}</p>
 
           <div className="grid md:grid-cols-3 gap-6">
             {HOME.digital.cols.map((c, i) => (
-              <div key={i} className="text-end">
+              <div key={i} className="text-right">
                 <h3 className="text-osp-lime-300 font-kufi font-bold text-lg mb-1">{c.title}</h3>
                 <p className="text-white/70 text-sm">{c.body}</p>
               </div>
@@ -259,7 +263,7 @@ function IdeaToImpactSection() {
     <section className="container-page py-16 md:py-24">
       <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
         {/* Text — RIGHT in RTL */}
-        <div className="text-end">
+        <div className="text-right">
           <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-green-800 mb-6 leading-snug">
             {HOME.ideaToImpact.title}
           </h2>
@@ -359,7 +363,7 @@ function VisionPillarsSection() {
                 key={i}
                 onMouseEnter={() => setHoverIdx(i)}
                 onMouseLeave={() => setHoverIdx(null)}
-                className="p-7 md:p-8 text-end cursor-pointer transition-colors hover:bg-white/5"
+                className="p-7 md:p-8 text-right cursor-pointer transition-colors hover:bg-white/5"
               >
                 <div className="mb-6 text-white/90">
                   {c.icon === 'tag'    && <FiTag    className="text-3xl" />}

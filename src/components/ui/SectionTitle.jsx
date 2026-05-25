@@ -7,7 +7,7 @@ export default function SectionTitle({ children, align = 'end', size = 'lg', cla
                     'text-2xl md:text-3xl'
   const alignClass = align === 'center' ? 'text-center' :
                      align === 'start'  ? 'text-start' :
-                                          'text-end'
+                                          'text-right'
   return (
     <h2
       className={`section-title kashida ${sizeClass} ${alignClass} ${className}`}

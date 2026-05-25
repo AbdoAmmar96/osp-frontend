@@ -38,11 +38,42 @@ export default function About() {
       {/* ============ 3) ANIMATED TAGLINE ============ */}
       <AnimatedTagline />
 
+      {/* ============ 3.5) CEO MESSAGE ============ */}
+      <section className="container-page pb-14 md:pb-20">
+        <div className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
+          {/* CEO portrait — RIGHT in RTL (first column) */}
+          <div className="flex flex-col items-center md:items-start">
+            <img
+              src={ABOUT.ceo.photo}
+              alt={ABOUT.ceo.name}
+              className="w-56 h-56 md:w-64 md:h-64 rounded-full object-cover shadow-lg"
+            />
+            <p className="font-kufi font-bold text-osp-green-800 text-sm md:text-base mt-4 text-center md:text-right">
+              {ABOUT.ceo.name}
+            </p>
+          </div>
+
+          {/* CEO message — LEFT in RTL (second column) */}
+          <div className="text-right">
+            <h2 className="font-kufi font-bold text-2xl md:text-3xl text-osp-green-800 mb-5">
+              <span className="text-osp-lime-500 text-3xl ms-2">"</span>
+              {ABOUT.ceo.title}
+            </h2>
+            <div className="space-y-4 text-osp-ink/80 leading-loose text-sm md:text-base">
+              {ABOUT.ceo.body.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+            <div className="text-osp-lime-500 text-3xl mt-3">"</div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ 4) IMPACT TEXT + RIYADH IMAGE ============ */}
       <section className="container-page py-14 md:py-20">
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Text — RIGHT in RTL (first column) */}
-          <div className="text-end">
+          <div className="text-right order-2 md:order-1">
             <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-green-800 mb-5 leading-snug">
               تأثير القوة الناعمة في الشعوب
               <br />
@@ -58,7 +89,7 @@ export default function About() {
           </div>
 
           {/* Image — LEFT in RTL (second column) */}
-          <div className="rounded-2xl overflow-hidden h-80 md:h-96">
+          <div className="rounded-2xl overflow-hidden h-80 md:h-96 order-1 md:order-2">
             <img
               src="/images/saudi-flags.png"
               alt=""
@@ -75,7 +106,7 @@ export default function About() {
             {ABOUT.vmv.map((c, i) => (
               <article
                 key={i}
-                className="card p-8 text-end hover:-translate-y-1 transition-transform bg-white"
+                className="card p-8 text-right hover:-translate-y-1 transition-transform bg-white"
               >
                 <div className="text-osp-lime-500 text-3xl mb-4 ms-auto inline-block">
                   {c.icon === 'eye'    && <FiEye />}
@@ -96,7 +127,7 @@ export default function About() {
       {/* ============ 7) ORGANIZATIONAL STRUCTURE ============ */}
       <section className="container-page py-16 md:py-24">
         <SectionTitle className="mb-4 kashida">{ABOUT.org.title}</SectionTitle>
-        <p className="text-end max-w-3xl text-osp-ink/75 leading-loose mb-12">
+        <p className="text-right max-w-3xl text-osp-ink/75 leading-loose mb-12">
           {ABOUT.org.body}
         </p>
 
@@ -114,7 +145,7 @@ export default function About() {
                            group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-              <div className="absolute bottom-0 inset-x-0 p-5 text-white text-end">
+              <div className="absolute bottom-0 inset-x-0 p-5 text-white text-right">
                 <h3 className="font-kufi font-bold text-lg md:text-xl mb-1">{d.title}</h3>
                 <p className="text-white/80 text-xs leading-relaxed">{d.body}</p>
               </div>
@@ -214,7 +245,7 @@ function TimelineSection() {
               <button
                 key={s.id}
                 onClick={() => setActive(i)}
-                className={`text-end rounded-xl p-4 md:p-5 transition-all duration-300
+                className={`text-right rounded-xl p-4 md:p-5 transition-all duration-300
                             ${isActive
                               ? 'bg-osp-cream text-osp-ink shadow-xl scale-[1.02]'
                               : 'bg-transparent text-white/60 hover:text-white/90'}`}

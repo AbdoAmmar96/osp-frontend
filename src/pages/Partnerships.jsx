@@ -13,13 +13,33 @@ const PARTNER_COLORS = [
   'text-osp-green-700',
 ]
 
+import { api } from '../lib/api'
+
 export default function Partnerships() {
   const [form, setForm] = useState({})
+  const [busy, setBusy] = useState(false)
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    alert('شكراً، تم استلام طلب الشراكة. سنتواصل قريباً.')
+    if (busy) return
+    setBusy(true)
+    try {
+      const res = await api.requestPartnership({
+        full_name:        form.fullName || form.name || '',
+        email:            form.email    || '',
+        phone:            form.phone    || '',
+        whatsapp:         form.whatsapp || '',
+        partnership_type: form.partnershipType || form.type || '',
+        details:          form.details  || form.message || '',
+      })
+      alert(res.message || 'تم إرسال الطلب بنجاح')
+      setForm({})
+    } catch (err) {
+      alert(err.message || 'تعذّر إرسال الطلب، حاول مرة أخرى')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -28,7 +48,7 @@ export default function Partnerships() {
 
       {/* Intro */}
       <section className="container-page py-14 md:py-20 text-center">
-        <SectionTitle className="mb-6">{PARTNERSHIPS.introTitle}</SectionTitle>
+        <SectionTitle align="center" className="mb-6">{PARTNERSHIPS.introTitle}</SectionTitle>
         <p className="max-w-3xl mx-auto text-osp-ink/80 leading-loose">{PARTNERSHIPS.introBody}</p>
       </section>
 
@@ -36,7 +56,7 @@ export default function Partnerships() {
       <section className="container-page pb-14">
         <div className="grid md:grid-cols-2 gap-5">
           {PARTNERSHIPS.types.map((t, i) => (
-            <article key={i} className="card p-6 text-end hover:-translate-y-0.5 transition-transform">
+            <article key={i} className="card p-6 text-right hover:-translate-y-0.5 transition-transform">
               <h3 className="font-kufi font-bold text-lg mb-2">
                 <span className={PARTNER_COLORS[i % PARTNER_COLORS.length]}>{t.title}:</span>
                 <span className="text-osp-ink"> </span>
@@ -54,7 +74,7 @@ export default function Partnerships() {
 
       {/* Join as partner form */}
       <section className="container-page py-14 md:py-20">
-        <SectionTitle className="mb-12">{PARTNERSHIPS.formTitle}</SectionTitle>
+        <SectionTitle align="center" className="mb-12">{PARTNERSHIPS.formTitle}</SectionTitle>
 
         <form onSubmit={submit} className="max-w-4xl mx-auto card p-7 md:p-10 space-y-5">
           <div className="grid md:grid-cols-2 gap-5">
