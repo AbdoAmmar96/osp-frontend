@@ -18,12 +18,12 @@ export default function PartnerLogos({ title, logos }) {
           {track.map((l, i) => (
             <div
               key={i}
-              className="flex items-center justify-center shrink-0 w-44 md:w-56 px-6"
+              className="flex items-center justify-center shrink-0 w-44 md:w-56 h-20 md:h-24 px-6"
             >
               <img
                 src={l.src}
                 alt={l.alt}
-                className="max-h-16 md:max-h-20 w-auto object-contain"
+                className="max-h-full max-w-full w-auto h-auto object-contain"
                 loading="lazy"
               />
             </div>

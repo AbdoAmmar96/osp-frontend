@@ -75,9 +75,13 @@ export default function Home() {
 
         {/* 2x2 grid — image + green quote + image + caption-image */}
         <div className="grid md:grid-cols-3 gap-5 md:gap-6">
-          {/* Tall left image */}
-          <div className="md:row-span-2 rounded-2xl overflow-hidden h-80 md:h-full min-h-[400px]">
+          {/* Tall left image — with caption overlay */}
+          <div className="relative md:row-span-2 rounded-2xl overflow-hidden h-80 md:h-full min-h-[400px]">
             <img src={HOME.softPower.cards[0].src} alt="" className="img-rounded" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <p className="absolute bottom-4 inset-x-4 text-white text-sm md:text-base font-medium drop-shadow text-right">
+              {HOME.softPower.cards[0].caption}
+            </p>
           </div>
 
           {/* Green quote */}
@@ -87,16 +91,20 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Tall right image */}
-          <div className="md:row-span-2 rounded-2xl overflow-hidden h-80 md:h-full min-h-[400px]">
+          {/* Tall right image — with caption overlay */}
+          <div className="relative md:row-span-2 rounded-2xl overflow-hidden h-80 md:h-full min-h-[400px]">
             <img src={HOME.softPower.cards[2].src} alt="" className="img-rounded" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <p className="absolute bottom-4 inset-x-4 text-white text-sm md:text-base font-medium drop-shadow text-right">
+              {HOME.softPower.cards[2].caption}
+            </p>
           </div>
 
           {/* Bottom image with caption overlay */}
           <div className="relative rounded-2xl overflow-hidden h-64">
             <img src={HOME.softPower.cards[3].src} alt="" className="img-rounded" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <p className="absolute bottom-4 inset-x-4 text-white text-sm md:text-base font-medium drop-shadow">
+            <p className="absolute bottom-4 inset-x-4 text-white text-sm md:text-base font-medium drop-shadow text-right">
               {HOME.softPower.cards[3].caption}
             </p>
           </div>
@@ -319,16 +327,15 @@ function IdeaToImpactSection() {
   )
 }
 
-/* ===================== VISION PILLARS (hover changes bg) ===================== */
+/* ===================== VISION PILLARS (white default, image on hover) ===================== */
 function VisionPillarsSection() {
-  const { title, cards, defaultBg } = HOME.visionPillars
+  const { title, cards } = HOME.visionPillars
   const [hoverIdx, setHoverIdx] = useState(null)
-  const activeBg = hoverIdx !== null ? cards[hoverIdx].bgImg : defaultBg
+  const isHovering = hoverIdx !== null
 
   return (
-    <section className="relative py-16 md:py-24 overflow-hidden">
-      {/* Background layers — fade between images on hover */}
-      <div className="absolute inset-0 bg-osp-green-900" aria-hidden />
+    <section className="relative py-16 md:py-24 overflow-hidden bg-white">
+      {/* Background image layers — only visible on hover */}
       {cards.map((c, i) => (
         <div
           key={i}
@@ -340,40 +347,65 @@ function VisionPillarsSection() {
           }}
         />
       ))}
+      {/* Dark overlay only when an image shows */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-cover bg-center transition-opacity duration-500"
-        style={{
-          backgroundImage: `url(${defaultBg})`,
-          opacity: hoverIdx === null ? 1 : 0,
-        }}
+        className="absolute inset-0 bg-black/55 transition-opacity duration-500"
+        style={{ opacity: isHovering ? 1 : 0 }}
       />
-      <div className="absolute inset-0 bg-black/55" aria-hidden />
 
       {/* Content */}
       <div className="relative container-page">
-        <h2 className="font-kufi font-bold text-3xl md:text-4xl lg:text-5xl text-center text-white mb-12 kashida">
+        <h2
+          className={`font-kufi font-bold text-3xl md:text-4xl lg:text-5xl text-center mb-12 kashida transition-colors duration-500 ${
+            isHovering ? 'text-white' : 'text-osp-green-800'
+          }`}
+        >
           {title}
         </h2>
 
-        <div className="rounded-2xl border border-white/20 overflow-hidden backdrop-blur-[2px]">
-          <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-white/20">
+        <div
+          className={`rounded-2xl border overflow-hidden transition-colors duration-500 ${
+            isHovering ? 'border-white/20 backdrop-blur-[2px]' : 'border-osp-ink/10'
+          }`}
+        >
+          <div
+            className={`grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse transition-colors duration-500 ${
+              isHovering ? 'divide-white/20' : 'divide-osp-ink/10'
+            }`}
+          >
             {cards.map((c, i) => (
               <article
                 key={i}
                 onMouseEnter={() => setHoverIdx(i)}
                 onMouseLeave={() => setHoverIdx(null)}
-                className="p-7 md:p-8 text-right cursor-pointer transition-colors hover:bg-white/5"
+                className={`p-7 md:p-8 text-right cursor-pointer transition-colors duration-500 ${
+                  isHovering ? 'hover:bg-white/5' : 'hover:bg-osp-cream/30'
+                }`}
               >
-                <div className="mb-6 text-white/90">
+                <div
+                  className={`mb-6 transition-colors duration-500 ${
+                    isHovering ? 'text-white/90' : 'text-osp-lime-500'
+                  }`}
+                >
                   {c.icon === 'tag'    && <FiTag    className="text-3xl" />}
                   {c.icon === 'spark'  && <FiZap    className="text-3xl" />}
                   {c.icon === 'people' && <FiUsers  className="text-3xl" />}
                 </div>
-                <h3 className="font-kufi font-bold text-2xl md:text-3xl text-white mb-5">
+                <h3
+                  className={`font-kufi font-bold text-2xl md:text-3xl mb-5 transition-colors duration-500 ${
+                    isHovering ? 'text-white' : 'text-osp-green-800'
+                  }`}
+                >
                   {c.title}
                 </h3>
-                <p className="text-white/80 text-sm leading-loose">{c.body}</p>
+                <p
+                  className={`text-sm leading-loose transition-colors duration-500 ${
+                    isHovering ? 'text-white/80' : 'text-osp-ink/75'
+                  }`}
+                >
+                  {c.body}
+                </p>
               </article>
             ))}
           </div>

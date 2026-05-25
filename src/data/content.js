@@ -69,10 +69,12 @@ export const HOME = {
       'هي القدرة على التأثير والإلهام من خلال الثقافة والقيم والإبداع والإنجازات الإنسانية، ' +
       'وهي أحد أهم أدوات التواصل الحضاري بين الشعوب.',
     cards: [
-      { type: 'image', src: '/images/sp-football.png',  caption: '' },
+      { type: 'image', src: '/images/sp-football.png',
+        caption: 'الرياضة جسر للتواصل العالمي وأداة لتعزيز حضور المملكة الدولي' },
       { type: 'quote',
         text: 'من السياحة إلى الاستثمار يمتد تأثير القوة الناعمة لِيصنع حضوراً اقتصادياً عالمياً' },
-      { type: 'image', src: '/images/sp-mountain.png',  caption: '' },
+      { type: 'image', src: '/images/sp-mountain.png',
+        caption: 'طبيعة متنوعة وتراث أصيل... يجذب العالم لاكتشاف جمال المملكة' },
       { type: 'image', src: '/images/sp-camels.png',
         caption: 'تنوع ثقافي وجذب أصيل... يعكس عمق الهوية السعودية وتُلهم العالم' },
     ],
@@ -424,7 +426,7 @@ export const IMPACT = {
       { title: 'الرياضة كأداة قوة ناعمة',   img: '/images/elem-sport.png'   },
       { title: 'الثقافة والفنون',           img: '/images/elem-culture.png' },
       { title: 'التحول الرقمي والتقني',     img: '/images/elem-digital.png' },
-      { title: 'التأثير الدبلوماسي والإعلامي', img: '/images/elem-diplomacy.png' },
+      { title: 'التأثير الدبلوماسي والإعلامي', img: '/images/diplomatic.png' },
     ],
   },
 
