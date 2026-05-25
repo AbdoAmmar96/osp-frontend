@@ -68,8 +68,7 @@ export default function Impact() {
             <article key={i} className="relative rounded-2xl overflow-hidden h-72 md:h-[420px] group">
               <img src={e.img} alt="" className="absolute inset-0 w-full h-full object-cover
                                                  group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/40" />
-              <h3 className="absolute top-4 inset-x-3 text-white font-kufi font-bold text-lg md:text-xl text-center leading-snug">
+              <h3 className="absolute top-4 inset-x-3 text-white font-kufi font-bold text-lg md:text-xl text-center leading-snug drop-shadow-lg">
                 {e.title}
               </h3>
             </article>

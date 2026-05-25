@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { MEDIA } from '../data/content'
 import PageHero     from '../components/ui/PageHero'
 import SectionTitle from '../components/ui/SectionTitle'
@@ -20,6 +21,11 @@ export default function Media() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
         />
+        <div className="absolute inset-x-0 bottom-6 md:bottom-10 flex justify-center">
+          <Link to="/videos" className="btn-lime">
+            مشاهدة كل الفيديوهات
+          </Link>
+        </div>
       </section>
 
       {/* Podcasts grid */}
@@ -28,7 +34,7 @@ export default function Media() {
         <div className="container-page relative">
           <div className="flex items-end justify-between mb-10">
             <SectionTitle align="end">{MEDIA.podcasts.title}</SectionTitle>
-            <button className="btn-outline">{MEDIA.podcasts.moreCta}</button>
+            <Link to="/podcasts" className="btn-outline">{MEDIA.podcasts.moreCta}</Link>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">

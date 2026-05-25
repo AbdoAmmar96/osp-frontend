@@ -4,11 +4,12 @@ import PageHero from '../components/ui/PageHero'
 import SectionTitle from '../components/ui/SectionTitle'
 import { api, storageUrl } from '../lib/api'
 
-/* Turn a YouTube/Vimeo URL into an embed URL */
+/* Turn a YouTube/Vimeo URL into an embed URL. Strips extra query params
+   like ?t=, ?si=, etc. since they sometimes confuse the iframe player. */
 function getEmbedUrl(url) {
   if (!url) return null
-  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/)
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}`
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/)
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&modestbranding=1`
   const vm = url.match(/vimeo\.com\/(\d+)/)
   if (vm) return `https://player.vimeo.com/video/${vm[1]}`
   return url
@@ -120,7 +121,8 @@ function VideoModal({ video, onClose }) {
               title={video.title}
               className="w-full h-full"
               frameBorder="0"
-              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
           ) : (
@@ -129,7 +131,19 @@ function VideoModal({ video, onClose }) {
             </div>
           )}
         </div>
-        <h2 className="text-white font-kufi font-bold text-xl mt-4 text-right">{video.title}</h2>
+        <div className="flex items-center justify-between gap-4 mt-4">
+          <h2 className="text-white font-kufi font-bold text-xl text-right">{video.title}</h2>
+          {video.video_url && (
+            <a
+              href={video.video_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-osp-lime-300 hover:text-osp-lime-400 text-sm whitespace-nowrap"
+            >
+              فتح على المنصة الأصلية ↗
+            </a>
+          )}
+        </div>
       </div>
     </div>
   )

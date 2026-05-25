@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { NEWS } from '../data/content'
 import PageHero  from '../components/ui/PageHero'
 import SectionTitle from '../components/ui/SectionTitle'
@@ -8,9 +9,9 @@ const SmallNewsRow = ({ item }) => (
     <div className="flex-1 text-right">
       <h4 className="font-kufi font-bold text-base text-osp-green-800 mb-1">{item.tag}</h4>
       <p className="text-osp-ink/70 text-xs leading-relaxed mb-2">{item.title}</p>
-      <button className="text-[10px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
+      <Link to="/articles" className="inline-block text-[10px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
         {NEWS.readMoreCta}
-      </button>
+      </Link>
     </div>
     <img src={item.img} alt="" className="w-28 h-20 object-cover rounded-lg shrink-0" />
   </article>
@@ -22,9 +23,9 @@ const EventCard = ({ item }) => (
     <div className="p-4 text-right">
       <span className="pill-tag mb-2 inline-block">{item.tag}</span>
       <p className="text-osp-ink/85 text-sm leading-relaxed mb-3">{item.title}</p>
-      <button className="text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
+      <Link to="/articles" className="inline-block text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
         {NEWS.readMoreCta}
-      </button>
+      </Link>
     </div>
   </article>
 )
@@ -35,9 +36,9 @@ const PressCard = ({ item }) => (
     <div className="p-4 text-right">
       <span className="pill-tag mb-2 inline-block">{item.tag}</span>
       <p className="text-osp-ink/85 text-sm leading-relaxed mb-3">{item.title}</p>
-      <button className="text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
+      <Link to="/articles" className="inline-block text-[11px] text-osp-ink/70 border border-osp-ink/20 rounded-full px-3 py-1 hover:border-osp-lime-400">
         قراءة البيان
-      </button>
+      </Link>
     </div>
   </article>
 )
@@ -51,7 +52,7 @@ export default function News() {
       <section className="container-page py-14 md:py-20">
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-ink">{NEWS.newsTitle}</h2>
-          <button className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</button>
+          <Link to="/articles" className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</Link>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
@@ -61,7 +62,7 @@ export default function News() {
             <div className="p-6 text-right">
               <h3 className="font-kufi font-bold text-2xl text-osp-green-800 mb-3">{NEWS.featured.title}</h3>
               <p className="text-osp-ink/80 text-sm leading-loose mb-5">{NEWS.featured.body}</p>
-              <button className="btn-lime !py-2 !px-6 !text-xs">{NEWS.featured.cta}</button>
+              <Link to="/articles" className="btn-lime !py-2 !px-6 !text-xs">{NEWS.featured.cta}</Link>
             </div>
           </article>
 
@@ -80,7 +81,7 @@ export default function News() {
       <section className="container-page py-14 md:py-20">
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-ink">{NEWS.eventsTitle}</h2>
-          <button className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</button>
+          <Link to="/articles" className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {NEWS.events.map((e, i) => <EventCard key={i} item={e} />)}
@@ -93,7 +94,7 @@ export default function News() {
       <section className="container-page py-14 md:py-20">
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-ink">{NEWS.pressTitle}</h2>
-          <button className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</button>
+          <Link to="/articles" className="btn-lime !py-2 !px-5 !text-xs">{NEWS.showAllCta}</Link>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {NEWS.press.map((p, i) => <PressCard key={i} item={p} />)}

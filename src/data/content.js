@@ -426,7 +426,7 @@ export const IMPACT = {
       { title: 'الرياضة كأداة قوة ناعمة',   img: '/images/elem-sport.png'   },
       { title: 'الثقافة والفنون',           img: '/images/elem-culture.png' },
       { title: 'التحول الرقمي والتقني',     img: '/images/elem-digital.png' },
-      { title: 'التأثير الدبلوماسي والإعلامي', img: '/images/diplomatic.png' },
+      { title: 'التأثير الدبلوماسي والإعلامي', img: '/images/elem-culture.png' },
     ],
   },
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { FiArrowLeft, FiTag, FiUsers, FiZap, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { HOME } from '../data/content'
 import SectionTitle from '../components/ui/SectionTitle'
@@ -112,22 +113,36 @@ export default function Home() {
       </section>
 
       {/* ============ 3) VISION LEADS ============ */}
-      <section className="bg-gradient-to-b from-osp-cream to-white py-16 md:py-24">
-        <div className="container-page grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-          <div className="text-right order-2 md:order-1">
-            <h2 className="font-kufi font-bold text-3xl md:text-4xl text-osp-green-800 mb-6 leading-snug">
-              {HOME.visionLeads.title}
-            </h2>
-            <p className="text-osp-ink/80 leading-loose">
-              {HOME.visionLeads.body}
-            </p>
-          </div>
-          <div className="order-1 md:order-2 rounded-2xl overflow-hidden max-w-md mx-auto md:mx-0 md:ms-auto">
-            <img
-              src={HOME.visionLeads.leaders}
-              alt="القيادة"
-              className="w-full h-auto object-contain"
-            />
+      <section className="bg-white">
+        {/* Top divider line */}
+        <div className="container-page pt-10 md:pt-14">
+          <hr className="border-osp-ink/15" />
+        </div>
+
+        <div className="container-page py-12 md:py-20">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-end">
+            {/* Text — RIGHT column in RTL (DOM first, naturally right) */}
+            <div className="text-right">
+              <span aria-hidden className="block w-10 h-1.5 bg-osp-green-800 rounded-full mb-5" />
+
+              <h2 className="font-kufi font-extrabold text-osp-green-800 mb-8 leading-tight kashida
+                             text-3xl md:text-4xl lg:text-5xl">
+                {HOME.visionLeads.title}
+              </h2>
+              <p className="text-osp-ink/80 leading-loose text-sm md:text-base">
+                {HOME.visionLeads.body}
+              </p>
+            </div>
+
+            {/* Image — LEFT column in RTL (DOM second, naturally left). Larger, bleeds tall. */}
+            <div className="flex justify-center md:justify-end">
+              <img
+                src={HOME.visionLeads.leaders}
+                alt="القيادة"
+                className="w-full max-w-[640px] h-auto object-contain"
+                draggable="false"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -142,7 +157,7 @@ export default function Home() {
         <div className="container-page relative">
           <div className="flex items-end justify-between mb-10">
             <SectionTitle align="end">{HOME.podcasts.title}</SectionTitle>
-            <button className="btn-outline">{HOME.podcasts.moreCta}</button>
+            <Link to="/podcasts" className="btn-outline">{HOME.podcasts.moreCta}</Link>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -278,9 +293,9 @@ function IdeaToImpactSection() {
           <p className="text-osp-ink/80 leading-loose mb-6">
             {HOME.ideaToImpact.body}
           </p>
-          <button className="btn-outline">
+          <Link to="/articles" className="btn-outline">
             {HOME.ideaToImpact.cta} <FiArrowLeft />
-          </button>
+          </Link>
         </div>
 
         {/* Cards carousel — LEFT in RTL */}

@@ -1,0 +1,92 @@
+diff --git a/src/components/ui/PartnerLogos.jsx b/src/components/ui/PartnerLogos.jsx
+index d7adf00..afd50e5 100644
+--- a/src/components/ui/PartnerLogos.jsx
++++ b/src/components/ui/PartnerLogos.jsx
+@@ -1,9 +1,18 @@
+ import React from 'react'
+ 
++/**
++ * PartnerLogos — horizontal infinite marquee
++ *
++ * Logos scroll continuously from right to left (visually) with a fade mask
++ * on both edges and pause on hover. The track contains two copies of the
++ * logo list so the loop is seamless.
++ *
++ * The marquee animation + mask styles live in src/index.css under
++ * `.marquee-track` / `.marquee-mask`.
++ */
+ export default function PartnerLogos({ title, logos }) {
+-  /* Duplicate logos so the marquee can loop seamlessly (translateX(-50%)
+-     lands exactly on the start of the second copy). */
+-  const track = [...logos, ...logos]
++  // Duplicate the list once so the keyframes can translate -50% smoothly.
++  const loop = [...logos, ...logos]
+ 
+   return (
+     <section className="container-page py-12 md:py-16">
+@@ -14,17 +23,19 @@ export default function PartnerLogos({ title, logos }) {
+       )}
+ 
+       <div className="marquee-mask">
+-        <div className="marquee-track">
+-          {track.map((l, i) => (
++        <div className="marquee-track gap-12 md:gap-20 items-center">
++          {loop.map((l, i) => (
+             <div
+               key={i}
+-              className="flex items-center justify-center shrink-0 w-44 md:w-56 h-20 md:h-24 px-6"
++              className="shrink-0 flex items-center justify-center h-16 md:h-20 px-4"
++              aria-hidden={i >= logos.length ? 'true' : undefined}
+             >
+               <img
+                 src={l.src}
+                 alt={l.alt}
+-                className="max-h-full max-w-full w-auto h-auto object-contain"
++                className="max-h-full w-auto object-contain"
+                 loading="lazy"
++                draggable="false"
+               />
+             </div>
+           ))}
+diff --git a/src/index.css b/src/index.css
+index 36735e9..5a7db38 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -191,21 +191,28 @@
+ }
+ .animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+ 
+-/* Logos marquee — moves content from right to left (visual direction)
+-   The track holds two copies of the logo list so the loop is seamless. */
+-@keyframes marquee-rtl {
++/* Logos marquee — moves content from right to left (visual direction).
++   The track holds two copies of the logo list so the loop is seamless.
++   We force `direction: ltr` inside the marquee so flex layout, transforms,
++   and the mask gradient all behave deterministically regardless of the
++   page being RTL. */
++@keyframes marquee-scroll {
+   from { transform: translateX(0); }
+   to   { transform: translateX(-50%); }
+ }
++.marquee-mask {
++  position: relative;
++  overflow: hidden;
++  direction: ltr;
++  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
++          mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
++}
+ .marquee-track {
+   display: flex;
++  flex-wrap: nowrap;
+   width: max-content;
+-  animation: marquee-rtl 20s linear infinite;
+-}
+-.marquee-mask {
+-  overflow: hidden;
+-  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+-          mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
++  will-change: transform;
++  animation: marquee-scroll 25s linear infinite;
+ }
+ .marquee-mask:hover .marquee-track { animation-play-state: paused; }
+ 

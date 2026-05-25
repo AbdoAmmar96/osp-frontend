@@ -1,6 +1,7 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-export default function NewsCard({ img, tag, title, cta = 'اقرأ المزيد', onClick }) {
+export default function NewsCard({ img, tag, title, cta = 'اقرأ المزيد', to = '/articles' }) {
   return (
     <article className="card group">
       <div className="overflow-hidden">
@@ -16,14 +17,13 @@ export default function NewsCard({ img, tag, title, cta = 'اقرأ المزيد
         <h3 className="font-kufi text-lg leading-snug text-osp-ink mt-2 mb-4">
           {title}
         </h3>
-        <button
-          onClick={onClick}
-          type="button"
-          className="text-xs text-osp-ink/80 hover:text-osp-green-800 border border-osp-ink/20
+        <Link
+          to={to}
+          className="inline-block text-xs text-osp-ink/80 hover:text-osp-green-800 border border-osp-ink/20
                      rounded-full px-4 py-1.5 transition-colors"
         >
           {cta}
-        </button>
+        </Link>
       </div>
     </article>
   )

@@ -40,31 +40,49 @@ export default function About() {
 
       {/* ============ 3.5) CEO MESSAGE ============ */}
       <section className="container-page pb-14 md:pb-20">
-        <div className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-start">
-          {/* CEO portrait — RIGHT in RTL (first column) */}
-          <div className="flex flex-col items-center md:items-start">
+        {/* Use flex-row-reverse so the visual order in RTL is: portrait RIGHT, message LEFT */}
+        <div className="flex flex-col md:flex-row-reverse gap-8 md:gap-12 items-start">
+          {/* CEO portrait — pinned to the RIGHT in RTL, shown in full (not cropped) */}
+          <div className="shrink-0 flex justify-center md:justify-start w-full md:w-80">
             <img
               src={ABOUT.ceo.photo}
               alt={ABOUT.ceo.name}
-              className="w-56 h-56 md:w-64 md:h-64 rounded-full object-cover shadow-lg"
+              className="w-64 md:w-80 h-auto object-contain"
             />
-            <p className="font-kufi font-bold text-osp-green-800 text-sm md:text-base mt-4 text-center md:text-right">
-              {ABOUT.ceo.name}
-            </p>
           </div>
 
-          {/* CEO message — LEFT in RTL (second column) */}
-          <div className="text-right">
-            <h2 className="font-kufi font-bold text-2xl md:text-3xl text-osp-green-800 mb-5">
-              <span className="text-osp-lime-500 text-3xl ms-2">"</span>
+          {/* CEO message — takes the rest of the width on the LEFT in RTL */}
+          <div className="relative text-right flex-1 min-w-0">
+            {/* Opening quote — top right (large lime) */}
+            <span
+              aria-hidden
+              className="absolute -top-10 md:-top-12 right-0 text-osp-lime-400 font-bold text-6xl md:text-7xl leading-none select-none"
+            >
+              &ldquo;
+            </span>
+
+            <h3 className="font-kufi font-bold text-lg md:text-xl text-osp-green-800 mb-4 pe-10">
               {ABOUT.ceo.title}
-            </h2>
-            <div className="space-y-4 text-osp-ink/80 leading-loose text-sm md:text-base">
+            </h3>
+
+            <div className="text-osp-ink/75 leading-loose text-xs md:text-sm space-y-3">
               {ABOUT.ceo.body.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>
-            <div className="text-osp-lime-500 text-3xl mt-3">"</div>
+
+            {/* Closing quote — bottom left (mirrored) */}
+            <span
+              aria-hidden
+              className="block text-osp-lime-400 font-bold text-5xl md:text-6xl leading-none text-left mt-1 select-none"
+            >
+              &rdquo;
+            </span>
+
+            {/* CEO name — below the message content */}
+            <p className="font-kufi font-bold text-osp-green-800 text-sm md:text-base mt-4 text-right leading-snug">
+              {ABOUT.ceo.name}
+            </p>
           </div>
         </div>
       </section>

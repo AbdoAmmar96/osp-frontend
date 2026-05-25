@@ -13,6 +13,7 @@ import News           from './pages/News'
 import Articles       from './pages/Articles'
 import ArticleDetail  from './pages/ArticleDetail'
 import Videos         from './pages/Videos'
+import Podcasts       from './pages/Podcasts'
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/articles"          element={<Articles />} />
         <Route path="/articles/:slug"    element={<ArticleDetail />} />
         <Route path="/videos"            element={<Videos />} />
+        <Route path="/podcasts"          element={<Podcasts />} />
         <Route path="*"                  element={<Home />} />
       </Route>
     </Routes>

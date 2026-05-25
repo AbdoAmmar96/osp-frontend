@@ -1,9 +1,21 @@
 import React from 'react'
 
+/**
+ * PartnerLogos — horizontal infinite marquee.
+ *
+ * Logos scroll continuously from right to left (visually). The track holds
+ * two copies of the (possibly multiplied) list so the loop is seamless and
+ * the visible area is never empty between cycles.
+ *
+ * Marquee animation + mask styles live in src/index.css under
+ * `.marquee-track` / `.marquee-mask`.
+ */
 export default function PartnerLogos({ title, logos }) {
-  /* Duplicate logos so the marquee can loop seamlessly (translateX(-50%)
-     lands exactly on the start of the second copy). */
-  const track = [...logos, ...logos]
+  /* Pad to ~10 items per pass so even wide viewports stay full,
+     then double for the seamless -50% wrap. */
+  const REPEATS = Math.max(2, Math.ceil(10 / Math.max(logos.length, 1)))
+  const onePass = Array.from({ length: REPEATS }, () => logos).flat()
+  const loop = [...onePass, ...onePass]
 
   return (
     <section className="container-page py-12 md:py-16">
@@ -14,17 +26,18 @@ export default function PartnerLogos({ title, logos }) {
       )}
 
       <div className="marquee-mask">
-        <div className="marquee-track">
-          {track.map((l, i) => (
+        <div className="marquee-track gap-12 md:gap-20 items-center">
+          {loop.map((l, i) => (
             <div
               key={i}
-              className="flex items-center justify-center shrink-0 w-44 md:w-56 h-20 md:h-24 px-6"
+              className="shrink-0 flex items-center justify-center h-16 md:h-20 px-4"
+              aria-hidden={i >= onePass.length ? 'true' : undefined}
             >
               <img
                 src={l.src}
                 alt={l.alt}
-                className="max-h-full max-w-full w-auto h-auto object-contain"
-                loading="lazy"
+                className="max-h-full w-auto object-contain"
+                draggable="false"
               />
             </div>
           ))}
