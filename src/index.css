@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Base ============ */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Kufi Arabic', system-ui, -apple-system, sans-serif;
+    color: theme('colors.osp-ink');
+    background: #ffffff;
+    direction: rtl;
+    text-align: right;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Pretty Arabic numerals stay in same family */
+  .num { font-feature-settings: "tnum" 1; }
+
+  /* No browser default focus-ring offset bleed on RTL */
+  :focus-visible {
+    outline: 2px solid theme('colors.osp-lime.400');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: theme('colors.osp-lime.400');
+    color: white;
+  }
+}
+
+/* ============ Components ============ */
+@layer components {
+  /* Container that respects max-page width */
+  .container-page {
+    @apply max-w-page mx-auto px-4 md:px-6 lg:px-10;
+  }
+
+  /* Primary button (lime accent, used for "اشترك الآن", "اكتشف المزيد", etc) */
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2
+           bg-osp-lime-400 hover:bg-osp-lime-500 active:bg-osp-lime-600
+           text-white font-bold rounded-full
+           px-7 py-3 transition-colors duration-200
+           shadow-sm hover:shadow;
+  }
+
+  /* Dark green pill button */
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2
+           bg-osp-green-800 hover:bg-osp-green-900
+           text-white font-bold rounded-full
+           px-8 py-3 transition-colors duration-200;
+  }
+
+  /* Outline pill (light) */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border border-osp-ink/20 hover:border-osp-green-800
+           text-osp-ink hover:text-osp-green-800
+           rounded-full px-5 py-2 text-sm transition-colors duration-200;
+  }
+
+  /* Section title (with kashida-style extension) */
+  .section-title {
+    @apply font-kufi font-bold text-osp-green-800
+           text-3xl md:text-4xl lg:text-5xl
+           tracking-wide;
+    letter-spacing: 0.5px;
+  }
+
+  /* Eyebrow chip (small green pill above headings, e.g. "الأخبار") */
+  .eyebrow {
+    @apply inline-block bg-osp-lime-300/80 text-osp-green-900
+           font-bold text-xs md:text-sm
+           rounded-full px-4 py-1.5;
+  }
+
+  /* Pill tag (used over cards "كأس العالم 2034", "إكسبو 2030") */
+  .pill-tag {
+    @apply inline-block bg-osp-lime-300/70 text-osp-green-900
+           font-bold text-xs rounded-full px-3 py-1;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-h
+           transition-all duration-300 overflow-hidden;
+  }
+
+  /* Image with rounded corners (used everywhere) */
+  .img-rounded {
+    @apply rounded-2xl object-cover w-full h-full;
+  }
+
+  /* Nav link in main header */
+  .nav-link {
+    @apply text-white/95 hover:text-osp-lime-300 transition-colors
+           font-medium text-sm lg:text-base px-2.5 lg:px-3 py-2;
+  }
+  .nav-link.active {
+    @apply text-osp-lime-300;
+  }
+
+  /* Footer link */
+  .footer-link {
+    @apply text-white/85 hover:text-white text-sm transition-colors;
+  }
+
+  /* Page hero banner (dark green with title) */
+  .page-hero {
+    @apply relative bg-osp-green-800 text-white py-12 md:py-16
+           overflow-hidden;
+    background-image: linear-gradient(rgba(31,66,34,0.85), rgba(31,66,34,0.85)),
+                      url('/images/page-hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .page-hero-title {
+    @apply font-kufi font-bold text-3xl md:text-4xl lg:text-5xl
+           text-center text-white;
+    letter-spacing: 1px;
+  }
+
+  /* Newsletter green box */
+  .newsletter-box {
+    @apply bg-osp-green-800 text-white rounded-3xl
+           px-6 md:px-10 py-10 md:py-12
+           shadow-card;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full bg-white text-osp-ink placeholder:text-osp-ink/50
+           rounded-full px-5 py-3 text-sm
+           border border-transparent focus:border-osp-lime-400 focus:outline-none
+           transition-colors;
+  }
+
+  /* OSP pattern background tile */
+  .pattern-tile {
+    background-image: url('/images/pattern.png');
+    background-repeat: repeat;
+    background-size: 220px auto;
+  }
+}
+
+/* ============ Utilities ============ */
+@layer utilities {
+  /* Kashida-style elongation simulation for section titles */
+  .kashida {
+    letter-spacing: 0.15em;
+  }
+  /* Bigger gap mimicking the design's stretched headings */
+  .stretched-title {
+    letter-spacing: 0.3em;
+  }
+
+  /* Hero text block — all 3 lines share the same width via scaleX */
+  .hero-stack {
+    width: min(640px, 88vw);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-line-stretch {
+    display: block;
+    text-align: center;
+    line-height: 1.25;
+    transform-origin: center;
+    white-space: nowrap;
+  }
+}
+
+/* ============ Animations ============ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+
+/* RTL-safe scrollbar styling */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: theme('colors.osp-green.700'); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: theme('colors.osp-green.800'); }
